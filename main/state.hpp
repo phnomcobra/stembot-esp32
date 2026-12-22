@@ -9,5 +9,7 @@
 #include "agent.hpp"
 #include "config.hpp"
 
+#define MAX_MESSAGE_SIZE 17408 // 17 KB - Maximum allowed message size
+
 inline Config config;
 inline AgentClient client;
