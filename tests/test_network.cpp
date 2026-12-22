@@ -65,7 +65,7 @@ static constexpr const char* PING_JSON =
 
 static constexpr const char* MSGS_REQUEST_JSON =
     R"({"type":"messages_request","dest":null,"src":"a1","isrc":null,"timestamp":1000.0,)"
-    R"("limit":null,"objuuid":null,"coluuid":null})";
+    R"("limit":1,"max_message_size":17408,"objuuid":null,"coluuid":null})";
 
 static constexpr const char* ACK_PING_JSON =
     R"({"type":"acknowledgement","dest":null,"src":"a1","isrc":null,"timestamp":1000.0,)"
@@ -186,10 +186,10 @@ TEST_CASE("NetworkMessagesRequest::from_json — canonical roundtrip", "[network
 {
     NetworkMessagesRequest m = NetworkMessagesRequest::from_json(MSGS_REQUEST_JSON);
     REQUIRE(m.src == "a1");
-    REQUIRE(!m.limit.has_value());
     JsonDocument doc = parse(m.to_json());
     REQUIRE(doc["type"] == "messages_request");
-    REQUIRE(doc["limit"].isNull());
+    REQUIRE(doc["limit"] == 1);
+    REQUIRE(doc["max_message_size"] == 17408);
 }
 
 TEST_CASE("NetworkMessagesRequest::from_json — missing limit field", "[network][messages_request]")

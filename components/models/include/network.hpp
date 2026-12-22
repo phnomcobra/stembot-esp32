@@ -90,6 +90,7 @@ struct NetworkMessagesRequest
         control_whitelist; // null means "all control form types"
     std::optional<std::string> objuuid;
     std::optional<std::string> coluuid;
+    std::optional<int64_t> max_message_size;
 
     std::string to_json() const;
     static NetworkMessagesRequest from_json(const std::string& json);

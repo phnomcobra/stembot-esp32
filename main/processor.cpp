@@ -38,10 +38,16 @@ std::string process_control_form(const std::string& form_json)
         auto form = control_form::Benchmark::from_json(form_json);
         if (config.debug)
             ESP_LOGI("Processor", "Processing Benchmark form");
-        if (form.inbound_size.has_value())
-            form.payload = std::string(*form.inbound_size, '0');
-        else
+        if (form.inbound_size.has_value()) {
+            if (*form.inbound_size > MAX_MESSAGE_SIZE) {
+                form.error = "inbound size exceeds maximum allowed message size";
+                form.payload = std::nullopt;
+            } else {
+                form.payload = std::string(*form.inbound_size, '0');
+            }
+        } else {
             form.payload = std::nullopt;
+        }
 
         // Add processing logic here
         return form.to_json();
@@ -160,6 +166,7 @@ void processor_task(void* p)
         messages_request.src = config.agtuuid;
         messages_request.timestamp = get_current_time();
         messages_request.limit = 1;
+        messages_request.max_message_size = MAX_MESSAGE_SIZE;
         messages_request.network_whitelist = std::vector<std::string>{
             "ping", "messages_request", "acknowledgement", "ticket_request", "exchange_keys"};
         messages_request.control_whitelist =
