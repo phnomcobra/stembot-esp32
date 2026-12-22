@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-21
+
+### Added
+
+- `NetworkMessagesRequest::max_message_size`: optional field advertising the
+  requester's maximum allowed message size, sent by `processor_task` as
+  `MAX_MESSAGE_SIZE` (17 KB).
+- `process_control_form()` rejects `Benchmark` requests whose `inbound_size`
+  exceeds `MAX_MESSAGE_SIZE`, returning an error instead of generating an
+  oversized payload.
+
 ## [3.0.0] - 2026-11-08
 
 ### Added
@@ -96,7 +107,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `AGENTS.md` with script reference and conventions for AI coding agents.
 - `README.md` with project overview and development quick-start.
 
-[Unreleased]: https://github.com/phnomcobra/stembot-esp32/compare/v3.0.0...HEAD
+[Unreleased]: https://github.com/phnomcobra/stembot-esp32/compare/v3.1.0...HEAD
+[3.1.0]: https://github.com/phnomcobra/stembot-esp32/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/phnomcobra/stembot-esp32/compare/v2.1.0...v3.0.0
 [2.1.0]: https://github.com/phnomcobra/stembot-esp32/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/phnomcobra/stembot-esp32/compare/v0.1.0...v2.0.0
