@@ -5,8 +5,6 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
-
 ## [3.1.0] - 2026-12-21
 
 ### Added
@@ -17,6 +15,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `process_control_form()` rejects `Benchmark` requests whose `inbound_size`
   exceeds `MAX_MESSAGE_SIZE`, returning an error instead of generating an
   oversized payload.
+
+### Fixed
+
+- `processor_task`: increased the FreeRTOS stack size from 5000 to 10000 bytes
+  to fix stack overflows that occurred when ticket tracing was enabled.
 
 ## [3.0.0] - 2026-11-08
 
